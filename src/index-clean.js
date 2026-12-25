@@ -1,6 +1,6 @@
 /* removed HID, Gyro, and Accel */
 
-import DeferredPromise from "./DeferredPromise";
-import Chuck from "./Chuck";
+import DeferredPromise from "./DeferredPromise.js";
+import Chuck from "./Chuck.js";
 
 export { Chuck, DeferredPromise };
