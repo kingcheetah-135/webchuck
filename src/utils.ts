@@ -1,4 +1,4 @@
-import DeferredPromise from "./DeferredPromise";
+import DeferredPromise from "./DeferredPromise.js";
 
 /*
  * Types:
@@ -44,7 +44,7 @@ export function asyncLoadFile(
     url,
     (arrayBuffer: ArrayBuffer) => {
       // TODO: do we need Uint8Array here?
-      onload(new Uint8Array(arrayBuffer));
+      onload(/*new Uint8Array(*/arrayBuffer/*)*/); // Kingcheetah changed this and has no idea if this will cause unintended behavior/errors, but it got rid of the transpiler error.
     },
     () => {
       if (onerror) {
@@ -78,9 +78,17 @@ export async function preloadFiles(filenamesToPreload: Filename[]): Promise<File
 }
 
 export async function loadWasm(whereIsChuck: string): Promise<ArrayBuffer> {
-  return new Promise((resolve, reject) => {
+  /*return new Promise((resolve, reject) => {
     asyncLoadFile(whereIsChuck + "webchuck.wasm", resolve, reject);
-  });
+  });*/
+  return import(whereIsChuck + "b64/webchuck-wasm.js").then(r =>
+  {
+	let bytes = Uint8Array.fromBase64(r.b64Data,
+	{
+		lastChunkHandling: "strict",
+	});
+	return bytes.buffer;
+  })
 }
 
 const textFileExtensions: string[] = ["ck", "txt", "csv", "json", "xml", "html", "js"];

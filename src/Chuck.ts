@@ -14,10 +14,10 @@
  *  - Private: Private methods like sendMessage and receiveMessage handle messaging between the Chuck class and the AudioWorklet.
  */
 
-import DeferredPromise from "./DeferredPromise";
-import { defer, isPlaintextFile, loadWasm, preloadFiles } from "./utils";
-import type { File, Filename } from "./utils";
-import { InMessage, OutMessage } from "./enums";
+import DeferredPromise from "./DeferredPromise.js";
+import { defer, isPlaintextFile, loadWasm, preloadFiles } from "./utils.js";
+import type { File, Filename } from "./utils.js";
+import { InMessage, OutMessage } from "./enums.js";
 
 // Create a Record type for deferredPromises and eventCallbacks
 type DeferredPromisesMap = Record<number, DeferredPromise<unknown>>;
@@ -155,7 +155,7 @@ export default class Chuck extends window.AudioWorkletNode {
     filenamesToPreload: Filename[],
     audioContext?: AudioContext,
     numOutChannels: number = 2,
-    whereIsChuck: string = "https://chuck.stanford.edu/webchuck/src/", // default Chuck src location
+    whereIsChuck: string = "https://cdn.jsdelivr.net/gh/kingcheetah-135/webchuck@latest/src/" // default Chuck src location; changed from https://chuck.stanford.edu/webchuck/src/
   ): Promise<Chuck> {
     let defaultAudioContext: boolean = false;
     // If an audioContext is not given, create a default one
